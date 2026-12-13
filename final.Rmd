@@ -1,0 +1,67 @@
+---
+title: "Statistical Learning Final"
+author: "R14621207 王紹宇"
+output:
+  html_document:
+    df_print: paged
+  pdf_document:
+    latex_engine: xelatex
+header-includes:
+- \usepackage{xeCJK}
+- \setCJKmainfont{Songti TC}
+editor_options: 
+  markdown: 
+    wrap: 72
+---
+
+## Data Overview
+
+Before conducting the analysis, I calculate the $n_1$, $n_2$,
+$\bar{y_1}$, $\bar{y_2}$ as well as standard deviations for two groups.
+
+As we can see in the following result, we get $n_1 = n_2 = 12$,
+$\bar{y_1}=3024\ g$, $\bar{y_2}=2911.33\ g$, $s_1=284.2189$,
+$n_2=280.4423$
+
+```{r}
+library(LearnBayes)
+data("birthweight")
+y <- birthweight$weight
+grp <- factor (birthweight$gender, levels = c (0, 1) ,labels = c("Male", "Female"))
+n <- tapply(y, grp, length)
+ybar <- tapply(y, grp, mean)
+sdi <- tapply(y, grp, sd)
+list(n, ybar, sdi)
+```
+
+## Warm-up for full conditional
+
+We can derive the joint posterior distribution from the information
+given by the question.
+
+$$
+\begin{aligned}
+\pi(\mu_1, \mu_2, \eta, \tau^2, \sigma^2 \mid y) \;\propto\;
+& \prod_{i=1}^{2}\prod_{j=1}^{n_i} (\sigma^2)^{-1/2} \exp\!\Big(-\frac{(y_{ij}-\mu_i)^2}{2\sigma^2}\Big) \\
+& \times \prod_{i=1}^{2} (\tau^2)^{-1/2} \exp\!\Big(-\frac{(\mu_i-\eta)^2}{2\tau^2}\Big) \\
+& \times (\tau^2)^{-(a_\tau+1)} e^{-b_\tau/\tau^2} \;\times\; \frac{1}{1 + (\sigma^2/b_\sigma)^2}
+\end{aligned}
+$$ 
+Therefore, we can further derive the full conditional distribution of $\tau^2$ and $\sigma^2$ by picking the elements that contain these
+parameters from the joint posterior distribution.
+
+### 1. $\tau^2$ 
+We keep the elements that contain $\tau^2$ in the joint posterior distribution, which are the second line and the prior of Inverse Gamma. After we compile everything, we can get the result as follow.
+
+$$
+    \pi(\tau^2 \mid \cdot) \;\propto\; (\tau^2)^{-2/2} \exp\!\Big(-\frac{\tfrac{1}{2}\sum_{i=1}^2 (\mu_i-\eta)^2}{\tau^2}\Big) \times (\tau^2)^{-(a_\tau+1)} e^{-b_\tau/\tau^2} 
+$$ 
+From this result, we can see the power of $(\tau^2)$ is $-(a_\tau+1+1)$. Therefore, we can conclude that the shape parameter $a$ of the $\tau^2$ conditional is $a_\tau+1$.
+
+### 2. $\sigma^2$
+After collecting the powers of $\sigma^2$ from the joint posterior distribution, we can get the result as follow.
+
+$$
+\pi(\sigma^2 \mid \cdot) \;\propto\; (\sigma^2)^{-n/2} \exp\!\Big(-\frac{\tfrac{1}{2}\sum_i\sum_j (y_{ij}-\mu_i)^2}{\sigma^2}\Big) \times \mathrm{Ca}^{+}(\sigma^2; 0, b_\sigma)
+$$
+From this result, we can see the shape parameter of $\sigma^2$ conditional is $\frac{n}{2}-1$.
