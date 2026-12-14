@@ -42,7 +42,7 @@ given by the question.
 $$
 \begin{aligned}
 \pi(\mu_1, \mu_2, \eta, \tau^2, \sigma^2 \mid y) \;\propto\;
-& \prod_{i=1}^{2}\prod_{j=1}^{n_i} (\sigma^2)^{-1/2} \exp\!\Big(-\frac{(y_{ij}-\mu_i)^2}{2\sigma^2}\Big) \\
+& \prod_{i=1}^{2}\prod_{j=1}^{12} (\sigma^2)^{-1/2} \exp\!\Big(-\frac{(y_{ij}-\mu_i)^2}{2\sigma^2}\Big) \\
 & \times \prod_{i=1}^{2} (\tau^2)^{-1/2} \exp\!\Big(-\frac{(\mu_i-\eta)^2}{2\tau^2}\Big) \\
 & \times (\tau^2)^{-(a_\tau+1)} e^{-b_\tau/\tau^2} \;\times\; \frac{1}{1 + (\sigma^2/b_\sigma)^2}
 \end{aligned}
@@ -62,6 +62,6 @@ From this result, we can see the power of $(\tau^2)$ is $-(a_\tau+1+1)$. Therefo
 After collecting the powers of $\sigma^2$ from the joint posterior distribution, we can get the result as follow.
 
 $$
-\pi(\sigma^2 \mid \cdot) \;\propto\; (\sigma^2)^{-n/2} \exp\!\Big(-\frac{\tfrac{1}{2}\sum_i\sum_j (y_{ij}-\mu_i)^2}{\sigma^2}\Big) \times \mathrm{Ca}^{+}(\sigma^2; 0, b_\sigma)
+\pi(\sigma^2 \mid \cdot) \;\propto\; (\sigma^2)^{-n/2} \exp\!\Big(-\frac{\tfrac{1}{2}\sum_{i=1}^2\sum_{j=1}^{12} (y_{ij}-\mu_i)^2}{\sigma^2}\Big) \times \mathrm{Ca}^{+}(\sigma^2; 0, b_\sigma)
 $$
 From this result, we can see the shape parameter of $\sigma^2$ conditional is $\frac{n}{2}-1$.
